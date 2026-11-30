@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GLink Smart Links — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>GLink Smart Links</h1>
+    <p class="lead">
+      Paste a Google Docs, Sheets, Slides or Drive link while composing an HTML message and get an
+      offer to turn it into a link showing the file name, e.g. <a href="#" class="sample">Q3 planning notes</a>.
+    </p>
+
+    <section>
+      <h2>Behaviour</h2>
+      <fieldset class="modes">
+        <label><input type="radio" name="mode" value="ask"> Offer to convert (inline chip — <kbd>Tab</kbd> converts, <kbd>Esc</kbd> dismisses)</label>
+        <label><input type="radio" name="mode" value="auto"> Convert automatically (<kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the URL)</label>
+        <label><input type="radio" name="mode" value="off"> Off</label>
+      </fieldset>
+      <div class="grid">
+        <label for="format">Link text</label>
+        <div>
+          <input id="format" type="text" spellcheck="false">
+          <div class="help">Placeholders: <code>{title}</code> <code>{type}</code> (Doc, Sheet, Slides, Form, Folder, PDF…)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Google OAuth client</h2>
+      <p class="help">
+        Google requires an OAuth client to read file names. You create your own, so no credentials
+        ship with this add-on and nobody else's Google project is involved. In the
+        <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>:
+      </p>
+      <ol class="help steps">
+        <li>Create a project, or pick one. For a Workspace account, create it inside your organisation.</li>
+        <li><b>APIs &amp; Services → Library:</b> enable the <b>Google Drive API</b>.</li>
+        <li>
+          <b>OAuth consent screen:</b> choose <b>Internal</b> (Workspace) or <b>External</b> (personal
+          account; leave it in Testing and add yourself as a test user). Add the scope
+          <code>…/auth/drive.metadata.readonly</code>.
+        </li>
+        <li><b>Credentials → Create credentials → OAuth client ID</b>, type <b>Web application</b>. Add this <b>Authorized redirect URI</b>, then copy the Client ID and Client secret below:</li>
+      </ol>
+      <div class="token-row">
+        <input id="redirectUri" type="text" readonly spellcheck="false">
+        <button type="button" id="copyRedirect">Copy</button>
+      </div>
+      <div class="grid" style="margin-top: 12px">
+        <label for="clientId">Client ID</label>
+        <div>
+          <input id="clientId" type="text" spellcheck="false" placeholder="1234567890-abc123.apps.googleusercontent.com">
+        </div>
+        <label for="clientSecret">Client secret</label>
+        <div>
+          <div class="token-row">
+            <input id="clientSecret" type="password" autocomplete="off" spellcheck="false">
+            <button type="button" id="revealSecret" class="link">Show</button>
+          </div>
+          <div class="help">
+            Google requires it for this client type. It belongs to your own OAuth client and is stored only in
+            this Thunderbird profile.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Google accounts</h2>
+      <p class="help">
+        Connect each account whose files you link to, e.g. work and personal. Accounts are tried in order.
+        Sign-in only grants read access to file names and types, never file contents. Each account's
+        refresh token is stored in this Thunderbird profile so links keep working without signing in again.
+      </p>
+      <div id="accounts"></div>
+      <div class="row">
+        <button type="button" id="connect">+ Connect Google account</button>
+        <span id="connectStatus"></span>
+      </div>
+      <p class="help">
+        <b>Remove</b> revokes the account's access with Google. You can also remove the app at
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.
+      </p>
+    </section>
+
+    <div class="savebar">
+      <button type="button" id="save" class="primary">Save</button>
+      <span id="status" role="status"></span>
+    </div>
+  </main>
+
+  <template id="accountTemplate">
+    <div class="site account">
+      <div class="site-head">
+        <span class="email"></span>
+        <label class="inline"><input type="checkbox" class="enabled"> Enabled</label>
+        <button type="button" class="remove link">Remove</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="../lib/urls.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/google.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

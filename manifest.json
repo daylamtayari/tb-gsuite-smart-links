@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "GLink Smart Links",
+  "version": "1.0.0",
+  "description": "Turn pasted Google Docs, Sheets, Slides and Drive links into links showing the file name while composing.",
+  "author": "dtayari",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "glink-smart-links@dtayari",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["authenticationInfo"] }
+    }
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "64": "icons/icon.svg"
+  },
+  "permissions": ["compose", "scripting", "storage", "identity"],
+  "host_permissions": ["https://www.googleapis.com/*", "https://oauth2.googleapis.com/*"],
+  "background": {
+    "scripts": ["lib/urls.js", "lib/settings.js", "lib/google.js", "background.js"]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "compose_action": {
+    "default_title": "Convert Google Docs/Drive links in your message (quoted text is skipped)",
+    "default_label": "Smart links",
+    "default_icon": "icons/icon.svg"
+  }
+}
